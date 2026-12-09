@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Donor Dashboard - SharePlate</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/data.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/main.js"></script>
+  </head>
+  <body
+    onload="
+      showMenus('donor');
+      showAnnouncements();
+    "
+  >
+    <header>
+      <a class="logo" id="logo" href="index.html">SharePlate</a>
+      <nav id="topnav"></nav>
+    </header>
+
+    <div class="container row">
+      <aside id="sidebar"></aside>
+      <main>
+        <p id="dash_message" class="message"></p>
+        <h1>Donor dashboard</h1>
+        <div class="stats">
+          <p class="stat"><span class="stat-number">3</span>Total listings</p>
+          <p class="stat"><span class="stat-number">2</span>Available</p>
+          <p class="stat">
+            <span class="stat-number" id="pending_count">1</span>Pending
+            requests
+          </p>
+          <p class="stat"><span class="stat-number">7</span>Completed</p>
+        </div>
+
+        <h2>Announcements</h2>
+        <ul class="activity" id="announcement_list"></ul>
+        <h2>Incoming requests</h2>
+        <table class="list" border="1">
+          <tr>
+            <th>Recipient</th>
+            <th>Food</th>
+            <th>Quantity</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+          <tr>
+            <td>Amina Begum</td>
+            <td>Chicken Biryani</td>
+            <td>5</td>
+            <td>
+              <button class="btn btn-small btn-light" onclick="viewMessage(1)">
+                View
+              </button>
+            </td>
+            <td id="r1_status">
+              <span class="status status-pending">pending</span>
+            </td>
+            <td id="r1_action">
+              <button
+                class="btn btn-small"
+                onclick="changeStatus('r1', 'approved')"
+              >
+                Approve
+              </button>
+              <button
+                class="btn btn-small btn-light"
+                onclick="changeStatus('r1', 'rejected')"
+              >
+                Reject
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>Hope Foundation</td>
+            <td>Vegetable Khichuri</td>
+            <td>12</td>
+            <td>
+              <button class="btn btn-small btn-light" onclick="viewMessage(2)">
+                View
+              </button>
+            </td>
+            <td id="r2_status">
+              <span class="status status-approved">approved</span>
+            </td>
+            <td id="r2_action"></td>
+          </tr>
+        </table>
+
+        <h2>Request message</h2>
+        <div class="detail" id="message_view">
+          Click View on a request to read the message from the recipient.
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <p>
+        SharePlate <br />
+        Connecting surplus food with the people who need it. Starting in Dhaka.
+      </p>
+    </footer>
+  </body>
+</html>
