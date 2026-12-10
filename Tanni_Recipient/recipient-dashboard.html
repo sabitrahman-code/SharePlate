@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Recipient Dashboard - SharePlate</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <script src="js/data.js"></script>
+        <script src="js/validation.js"></script>
+        <script src="js/main.js"></script>
+    </head>
+    <body onload="showMenus('recipient'); showFeaturedFoods(); showAnnouncements();">
+        <header>
+            <a class="logo" id="logo" href="index.html">SharePlate</a>
+            <nav id="topnav"></nav>
+        </header>
+
+        <div class="container row">
+            <aside id="sidebar"></aside>
+            <main>
+                <p id="dash_message" class="message"></p>
+                <h1>Recipient dashboard</h1>
+                <div class="stats">
+                    <p class="stat"><span class="stat-number">2</span>Active requests</p>
+                    <p class="stat"><span class="stat-number">2</span>Saved listings</p>
+                </div>
+                <h2>Announcements</h2>
+                <ul class="activity" id="announcement_list"></ul>
+                <h2>Fresh near you</h2>
+                <div class="card-grid" id="featured_foods"></div>
+            </main>
+        </div>
+
+        <footer>
+            <p>
+                SharePlate <br />
+                Connecting surplus food with the people who need it. Starting in Dhaka.
+            </p>
+        </footer>
+    </body>
+</html>
