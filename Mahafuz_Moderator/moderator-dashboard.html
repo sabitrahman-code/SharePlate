@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Moderator Dashboard - SharePlate</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <script src="js/data.js"></script>
+        <script src="js/validation.js"></script>
+        <script src="js/main.js"></script>
+    </head>
+    <body onload="showMenus('moderator'); showReports('dashboard'); showAnnouncements();">
+        <header>
+            <a class="logo" id="logo" href="index.html">SharePlate</a>
+            <nav id="topnav"></nav>
+        </header>
+
+        <div class="container row">
+            <aside id="sidebar"></aside>
+            <main>
+                <p id="dash_message" class="message"></p>
+                <h1>Moderator dashboard</h1>
+                <div class="stats">
+                    <p class="stat"><span class="stat-number" id="pending_count">2</span>Open reports</p>
+                    <p class="stat"><span class="stat-number">14</span>Resolved this month</p>
+                </div>
+                <h2>Announcements</h2>
+                <ul class="activity" id="announcement_list"></ul>
+                <h2>Latest reports</h2>
+                <table class="list" border="1" id="report_table"></table>
+            </main>
+        </div>
+
+        <footer>
+            <p>
+                SharePlate <br />
+                Connecting surplus food with the people who need it. Starting in Dhaka.
+            </p>
+        </footer>
+    </body>
+</html>
