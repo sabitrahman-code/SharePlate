@@ -1,29 +1,12 @@
-/* ==========================================================================
-   main.js : SHOWS DATA ON THE PAGES by changing the DOM
-   --------------------------------------------------------------------------
-   THE PATTERN USED IN EVERY FUNCTION (Lab 4: getElementById, innerHTML, loops):
-     1. loop through an array of data (from data.js)
-     2. build a text of HTML with  html = html + "..."   (or  html += "...")
-     3. put the text on the page with  element.innerHTML = html
-   Every function is started by an HTML event attribute (Lab 6):
-     onload   = the page was opened        onclick = a button was clicked
-     onchange = a select box was changed   onkeyup = a key was released in a text box
-   NOTE: the data is mock data. A real server must clean text typed by users
-   before it is placed in a page.
-   ========================================================================== */
 
-// Two variables that many functions share (they are "global" variables)
-let current_role = ""; // the role of the person using the page ("" = visitor). Set by showMenus().
-let current_food = null; // the food shown on food-detail.html (null = none). Set by showFoodDetail().
+let current_role = ""; 
+let current_food = null; 
 
-// Text typed by users (titles, reasons, names ...) is written into the page with innerHTML.
-// A "<" in it could be read as HTML, so this function changes every "<" to "&lt;".
-// split("<") cuts the text at every "<" and join("&lt;") glues the pieces back.
+
 function safeText(text) {
 	return String(text).split("<").join("&lt;");
 }
 
-// The next free id of a list = the biggest id + 1. Used when a new item is added.
 function nextId(list) {
 	let biggest = 0;
 	for (let i = 0; i < list.length; i++) {
@@ -34,7 +17,6 @@ function nextId(list) {
 	return biggest + 1;
 }
 
-// The food with this id, or null if there is none (for example it was deleted).
 function findFood(id) {
 	for (let i = 0; i < foods.length; i++) {
 		if (foods[i].id === id) {
@@ -44,7 +26,6 @@ function findFood(id) {
 	return null;
 }
 
-// The title of a food, ready to write into the page.
 function getFoodTitle(id) {
 	let food = findFood(id);
 	if (food === null) {
@@ -53,34 +34,24 @@ function getFoodTitle(id) {
 	return safeText(food.title);
 }
 
-/* ---------- 1. READING THE ROLE FROM THE ADDRESS ---------- */
 
-// Reads one value from the address of the page.
-// Example: for the address  foods.html?role=donor&id=2
-//          getParam("role") gives "donor"  and  getParam("id") gives "2"
 function getParam(name) {
-	let query = location.search; // the part of the address from the "?", like "?role=donor&id=2"
+	let query = location.search; 
 	if (query === "") {
-		return ""; // there is no "?" part
+		return ""; 
 	}
-	query = query.slice(1); // remove the "?" so we have "role=donor&id=2"
-	let pairs = query.split("&"); // cut at every "&" -> ["role=donor", "id=2"]
+	query = query.slice(1); 
+	let pairs = query.split("&"); 
 	for (let i = 0; i < pairs.length; i++) {
-		let parts = pairs[i].split("="); // "role=donor" -> ["role", "donor"]
+		let parts = pairs[i].split("="); 
 		if (parts[0] === name && parts.length > 1) {
 			return parts[1];
 		}
 	}
-	return ""; // the name was not found
+	return ""; 
 }
 
-/* ---------- 2. MENUS (top menu + side menu) BY ROLE ---------- */
 
-// Builds the HTML of the links of one menu.
-// items     = the list of menu items from data.js
-// role      = if it is not "", "?role=..." is added to every link, so the role
-//             is not lost when the user goes to another page
-// css_class = the CSS class written on every link (nav-link or side-link)
 function linkList(items, role, css_class) {
 	let html = "";
 	for (let i = 0; i < items.length; i++) {
@@ -93,43 +64,31 @@ function linkList(items, role, css_class) {
 	return html;
 }
 
-// Some links are written directly in the HTML (the logo, the big buttons on the Home page).
-// This function adds the role to ONE of them. It finds the link by its id.
-// If the page does not have that link, getElementById gives null and we do nothing.
 function keepRoleOnLink(id, file) {
 	let link = document.getElementById(id);
 	if (link === null) {
 		return;
 	}
 	if (current_role === "") {
-		return; // a visitor has no role to keep
+		return;
 	}
 	link.href = file + "?role=" + current_role;
 }
 
-// Called by every page from <body onload="...">:
-//   showMenus('donor')            for a page that belongs to one role
-//   showMenus(getParam('role'))   for a page that several roles use
-// The menus are written only once, in data.js.
-// DEMO ONLY: anybody can type ?role=administrator in the address. A real system
-// must keep the role on the server (in a session) and never in the address.
 function showMenus(role) {
 	let sidebar = document.getElementById("sidebar");
 	let topnav = document.getElementById("topnav");
 
-	// If the role is not one of our four roles, the person is a visitor.
 	if (valid_roles.indexOf(role) === -1) {
 		current_role = "";
-		sidebar.style.display = "none"; // visitors have no side menu
+		sidebar.style.display = "none";
 		topnav.innerHTML = linkList(public_menu, "", "nav-link");
 		return;
 	}
 
-	// The person has a role
 	current_role = role;
 	sidebar.innerHTML = linkList(menus[role], role, "side-link");
 
-	// Top menu: Home, Dashboard and Log out. The first item of the role's menu is its dashboard.
 	let dashboard_file = menus[role][0].file;
 	let top_html = "";
 	top_html = top_html + '<a class="nav-link" href="index.html?role=' + role + '">Home</a>';
@@ -137,21 +96,14 @@ function showMenus(role) {
 	top_html = top_html + '<a class="nav-link" href="login.html">Log out</a>';
 	topnav.innerHTML = top_html;
 
-	// Keep the role on the links that are written in the HTML
-	keepRoleOnLink("logo", "index.html"); // the logo goes Home but stays signed in
-	keepRoleOnLink("find_food_link", "foods.html"); // the Find Food button of the Home page
-	// A signed-in donor who clicks "Donate Food" should add a listing, not see the Register form again
+	keepRoleOnLink("logo", "index.html");
+	keepRoleOnLink("find_food_link", "foods.html");
 	if (role === "donor") {
 		keepRoleOnLink("donate_link", "add-listing.html");
 	}
 }
 
-/* ---------- 3. FOOD CARDS ---------- */
-
-// Returns the HTML text of ONE food card. "return" sends the text back to the caller.
-// f is one food object from the foods array of data.js.
 function foodCard(f) {
-	// The link carries the id of the food, and the role if the user is logged in
 	let url = "food-detail.html?id=" + f.id;
 	if (current_role !== "") {
 		url = url + "&role=" + current_role;
@@ -168,10 +120,9 @@ function foodCard(f) {
 	return html;
 }
 
-// HOME and RECIPIENT DASHBOARD: show the first 3 foods that are available
 function showFeaturedFoods() {
 	let html = "";
-	let shown = 0; // how many cards we have added so far
+	let shown = 0;
 	for (let i = 0; i < foods.length; i++) {
 		if (foods[i].status === "available" && shown < 3) {
 			html = html + foodCard(foods[i]);
@@ -181,26 +132,21 @@ function showFeaturedFoods() {
 	document.getElementById("featured_foods").innerHTML = html;
 }
 
-// FIND FOOD (foods.html)
-// Runs when the page opens, when the select box changes (onchange) and every time
-// a key is released in the search box (onkeyup). So the list changes while the user types.
 function showFoods() {
 	let category = document.getElementById("category").value;
 	let text = document.getElementById("search").value.trim();
-	text = text.toLowerCase(); // lower case, so capital letters do not matter
+	text = text.toLowerCase();
 
 	let html = "";
 	let count = 0;
 	for (let i = 0; i < foods.length; i++) {
 		let f = foods[i];
 
-		// Does the food match the selected category? "" means "All categories".
 		let category_ok = false;
 		if (category === "" || f.category === category) {
 			category_ok = true;
 		}
 
-		// Is the typed text inside the title or the area? indexOf gives -1 if it is not inside.
 		let text_ok = false;
 		if (f.title.toLowerCase().indexOf(text) !== -1) {
 			text_ok = true;
@@ -215,12 +161,11 @@ function showFoods() {
 		}
 	}
 	if (count === 0) {
-		html = "<p>No food matches your search.</p>"; // the "empty state"
+		html = "<p>No food matches your search.</p>";
 	}
 	document.getElementById("food_list").innerHTML = html;
 }
 
-// SAVED FOOD (recipient-saved.html): only the foods with saved = true
 function showSaved() {
 	let html = "";
 	for (let i = 0; i < foods.length; i++) {
@@ -234,11 +179,6 @@ function showSaved() {
 	document.getElementById("saved_list").innerHTML = html;
 }
 
-/* ---------- 4. FOOD DETAIL ---------- */
-
-// The link was  food-detail.html?id=2  so getParam("id") gives the text "2".
-// Number() changes it to a number, so it can be compared with food.id using ===
-// (=== compares the value AND the type).
 function showFoodDetail() {
 	let id = Number(getParam("id"));
 	for (let i = 0; i < foods.length; i++) {
@@ -249,19 +189,15 @@ function showFoodDetail() {
 
 	let box = document.getElementById("detail");
 
-	// No food with this id: show a message and a link back
 	if (current_food === null) {
 		let back = "foods.html";
 		if (current_role !== "") {
-			back = back + "?role=" + current_role; // keep the role on this link too
+			back = back + "?role=" + current_role;
 		}
 		box.innerHTML = '<p>This listing was not found. <a href="' + back + '">Back to Find Food</a></p>';
 		return;
 	}
 
-	// The donor's phone number is shown to RECIPIENTS only (it is private data).
-	// DEMO ONLY: the role comes from the address. A server must check the session
-	// and must not even send the number to anybody else.
 	let contact_line = "";
 	if (current_role === "recipient") {
 		contact_line = "<br>Contact number: " + safeText(current_food.contact);
@@ -278,10 +214,7 @@ function showFoodDetail() {
 	box.innerHTML = html;
 }
 
-// Save / Unsave button (onclick).
-// The ! operator flips a value: !true is false and !false is true.
 function saveFood() {
-	// Only a signed-in recipient has a saved list
 	if (current_role !== "recipient") {
 		showMessage("save_message", "Log in as a recipient to save food.", true);
 		return;
@@ -290,7 +223,7 @@ function saveFood() {
 		return;
 	}
 	current_food.saved = !current_food.saved;
-	saveData(); // keep the change when another page is opened
+	saveData();
 	if (current_food.saved) {
 		showMessage("save_message", "Saved to your list.", false);
 	} else {
@@ -298,10 +231,6 @@ function saveFood() {
 	}
 }
 
-/* ---------- 5. DONOR LISTINGS ---------- */
-
-// Table of the foods of this donor, with a Delete button on every row.
-// The heading row is part of the text, so drawing the table again replaces everything.
 function showMyListings() {
 	let rows = "<tr><th>Food</th><th>Quantity</th><th>Expiry</th><th>Status</th><th>Action</th></tr>";
 	let count = 0;
@@ -325,56 +254,40 @@ function showMyListings() {
 	document.getElementById("food_table").innerHTML = rows;
 }
 
-// Delete button (onclick).
-// Rule: a food that has an approved request cannot be deleted.
-// (A server must check this rule again.)
 function deleteFood(id) {
 	for (let i = 0; i < requests.length; i++) {
 		if (requests[i].food_id === id && requests[i].status === "approved") {
 			showMessage("dash_message", "This food has an approved request and cannot be deleted.", true);
-			return; // return stops the function here
+			return;
 		}
 	}
 
-	// confirm() shows a Yes/No box, like alert(). It gives true for Yes and false for No.
 	if (confirm("Delete this food listing?") === false) {
 		return;
 	}
 
-	// Build a NEW array that keeps every food except the deleted one.
-	// push() adds an item at the end of an array.
 	let kept = [];
 	for (let k = 0; k < foods.length; k++) {
 		if (foods[k].id !== id) {
 			kept.push(foods[k]);
 		}
 	}
-	foods = kept; // this is allowed because foods was made with let
-	saveData(); // keep the change when another page is opened
+	foods = kept;
+	saveData();
 	showMessage("dash_message", "Food listing deleted.", false);
-	showMyListings(); // draw the table again
+	showMyListings();
 }
 
-/* ---------- 6. APPROVE / REJECT / RESOLVE BUTTONS ---------- */
-
-// Used on the donor dashboard and on the moderator pages.
-// Every table row has two cells with an id: "<row>_status" and "<row>_action".
-// We write the new status label into the first and remove the buttons from the second.
 function changeStatus(row_id, new_status) {
 	let status_cell = document.getElementById(row_id + "_status");
 
-	// The numbers "Pending requests" (donor) and "Open reports" (moderator) have the
-	// id "pending_count". If this row was still pending, one less item is waiting.
-	// On pages without that number, getElementById gives null.
 	let counter = document.getElementById("pending_count");
 	if (counter !== null && status_cell.innerHTML.indexOf("pending") !== -1) {
 		counter.innerHTML = Number(counter.innerHTML) - 1;
 	}
 
-	// The rows of the donor table start with "r" (r1, r2). For them we also change the
-	// request in the requests array, so the delete rule above uses the new status.
 	if (row_id.slice(0, 1) === "r") {
-		let request_id = Number(row_id.slice(1)); // "r1" -> "1" -> 1
+		let request_id = Number(row_id.slice(1));
 		for (let i = 0; i < requests.length; i++) {
 			if (requests[i].id === request_id) {
 				requests[i].status = new_status;
@@ -382,23 +295,17 @@ function changeStatus(row_id, new_status) {
 		}
 	}
 
-	saveData(); // keep the new request status when another page is opened
+	saveData();
 	status_cell.innerHTML = '<span class="status status-' + new_status + '">' + new_status + "</span>";
-	document.getElementById(row_id + "_action").innerHTML = ""; // remove the buttons
+	document.getElementById(row_id + "_action").innerHTML = "";
 	showMessage("dash_message", "Marked as " + new_status + ". The server side will save this later.", false);
 }
 
-/* ---------- 7. DONOR: VIEW THE MESSAGE OF A REQUEST ---------- */
-
-// "View" button on the donor dashboard:  onclick="viewMessage(1)"
-// It finds the request in the requests array, finds the title of its food,
-// and writes everything into the box with the id "message_view".
 function viewMessage(request_id) {
 	let box = document.getElementById("message_view");
 	for (let i = 0; i < requests.length; i++) {
 		let r = requests[i];
 		if (r.id === request_id) {
-			// find the title of the food of this request
 			let food_title = "";
 			for (let k = 0; k < foods.length; k++) {
 				if (foods[k].id === r.food_id) {
@@ -408,7 +315,7 @@ function viewMessage(request_id) {
 
 			let text = r.message;
 			if (text === "") {
-				text = "(The recipient did not write a message.)"; // the "empty state"
+				text = "(The recipient did not write a message.)";
 			}
 
 			let html = "<strong>From:</strong> " + r.recipient;
@@ -419,12 +326,6 @@ function viewMessage(request_id) {
 	}
 }
 
-/* ---------- 8. USER SEARCH (moderator and administrator) ---------- */
-
-// Builds the "Role" cell of one user (m is one object of the members array).
-// Only an ADMINISTRATOR can change roles (RBAC), and an administrator account
-// cannot be changed here. For everybody else the cell is just the role text.
-// The select box gets its own id ("role_5"), so changeRole() can read its value.
 function roleCell(m) {
 	if (current_role !== "administrator") {
 		return m.role;
@@ -433,13 +334,12 @@ function roleCell(m) {
 		return m.role;
 	}
 
-	// the choices are all the roles: the 4 built-in ones and the custom ones
 	let names = roleNames();
 	let html = '<select class="field" id="role_' + m.id + '" onchange="changeRole(' + m.id + ')">';
 	for (let i = 0; i < names.length; i++) {
 		html = html + '<option value="' + safeText(names[i]) + '"';
 		if (names[i] === m.role) {
-			html = html + " selected"; // show the current role
+			html = html + " selected";
 		}
 		html = html + ">" + safeText(names[i]) + "</option>";
 	}
@@ -447,11 +347,6 @@ function roleCell(m) {
 	return html;
 }
 
-// Builds the "Action" cell of one user. The RBAC rules are:
-//   - an administrator is protected (so the system cannot be locked out)
-//   - a moderator cannot act on another moderator (only on donors and recipients)
-//   - an active user gets a Suspend button, a suspended user gets a Reactivate button
-//   - the administrator also gets a Delete button
 function userActions(m) {
 	if (m.role === "administrator") {
 		return '<span class="muted">Protected</span>';
@@ -465,16 +360,12 @@ function userActions(m) {
 	} else {
 		buttons = '<button class="btn btn-small btn-light" onclick="reactivateUser(' + m.id + ')">Reactivate</button>';
 	}
-	// Only the administrator can delete a user
 	if (current_role === "administrator") {
 		buttons = buttons + ' <button class="btn btn-small btn-red" onclick="deleteUser(' + m.id + ')">Delete</button>';
 	}
 	return buttons;
 }
 
-// Search box + table of the users pages.
-// Runs when the page opens and every time a key is released (onkeyup), like Find Food.
-// A user matches if the typed text is inside the name, the email, the role or the status.
 function showUsers() {
 	let text = document.getElementById("user_search").value.trim();
 	text = text.toLowerCase();
@@ -509,13 +400,11 @@ function showUsers() {
 		}
 	}
 	if (count === 0) {
-		rows = rows + '<tr><td colspan="4">No users match your search.</td></tr>'; // the "empty state"
+		rows = rows + '<tr><td colspan="4">No users match your search.</td></tr>';
 	}
 	document.getElementById("user_table").innerHTML = rows;
 }
 
-// The two buttons of the Action cell call these small functions.
-// Both use setUserStatus(), which does the real work.
 function suspendUser(id) {
 	setUserStatus(id, "suspended");
 }
@@ -524,10 +413,6 @@ function reactivateUser(id) {
 	setUserStatus(id, "active");
 }
 
-// Changes the status of one user.
-// The buttons are only drawn when the rules in userActions() allow it, but we check
-// the rules again here, because anybody can call a function from the browser console.
-// The server side must check the role again too.
 function setUserStatus(id, new_status) {
 	for (let i = 0; i < members.length; i++) {
 		let m = members[i];
@@ -539,22 +424,19 @@ function setUserStatus(id, new_status) {
 				return;
 			}
 			m.status = new_status;
-			saveData(); // keep the change when another page is opened
+			saveData();
 			showMessage("dash_message", safeText(m.name) + " is now " + new_status + ". The server side will save this later.", false);
 		}
 	}
-	showUsers(); // draw the table again (the typed search text is kept in the search box)
+	showUsers();
 }
 
-// Role select box (onchange). Administrator only.
 function changeRole(id) {
 	if (current_role !== "administrator") {
 		return;
 	}
 	let new_role = document.getElementById("role_" + id).value;
 
-	// An administrator cannot be changed on this screen afterwards, so ask before promoting.
-	// If the answer is No, drawing the table again puts the old role back in the select box.
 	if (new_role === "administrator") {
 		if (confirm("Make this user an administrator? It cannot be undone on this screen.") === false) {
 			showUsers();
@@ -565,31 +447,22 @@ function changeRole(id) {
 	for (let i = 0; i < members.length; i++) {
 		if (members[i].id === id) {
 			members[i].role = new_role;
-			saveData(); // keep the change when another page is opened
+			saveData();
 			showMessage("dash_message", safeText(members[i].name) + " is now a " + new_role + ". The server side will save it later.", false);
 		}
 	}
 	showUsers();
 }
 
-/* ==========================================================================
-   NEW FEATURES (sections 9 to 15)
-   ========================================================================== */
-
-/* ---------- 9. DONOR: UPDATE LISTING (donor-listings.html) ---------- */
-
-// "Update" button of a row (onclick="editListing(3)").
-// It copies the food into the update form and shows the form.
 function editListing(id) {
 	let food = findFood(id);
 	if (food === null || food.donor_id !== current_donor_id) {
 		showMessage("dash_message", "This listing was not found.", true);
 		return;
 	}
-	clearAllMessages(); // remove old errors and messages
+	clearAllMessages();
 
-	// put the current values into the form fields
-	document.getElementById("edit_id").value = food.id; // hidden field: which listing we update
+	document.getElementById("edit_id").value = food.id;
 	document.getElementById("food_title").value = food.title;
 	document.getElementById("category_id").value = food.category;
 	document.getElementById("quantity").value = food.quantity;
@@ -598,21 +471,16 @@ function editListing(id) {
 	document.getElementById("pickup_location").value = food.area;
 	document.getElementById("contact_phone").value = food.contact;
 	document.getElementById("description").value = food.description;
-	document.getElementById("food_image").value = ""; // a file box cannot be filled by code
+	document.getElementById("food_image").value = "";
 
-	document.getElementById("update_form").style.display = "block"; // show the form
+	document.getElementById("update_form").style.display = "block";
 }
 
-// Cancel button of the update form: close the form without saving
 function cancelUpdate() {
 	document.getElementById("update_form").style.display = "none";
 	clearAllMessages();
 }
 
-/* ---------- 10. RECIPIENT: MY REQUESTS WITH DELETE (recipient-requests.html) ---------- */
-
-// Table of the requests. The demo has one recipient account, so every request
-// of the requests array is shown. Each row has a Delete button.
 function showMyRequests() {
 	let rows = "<tr><th>Food</th><th>Quantity</th><th>Status</th><th>Action</th></tr>";
 	let count = 0;
@@ -627,14 +495,11 @@ function showMyRequests() {
 		rows = rows + "</tr>";
 	}
 	if (count === 0) {
-		rows = rows + '<tr><td colspan="4">You have no requests.</td></tr>'; // the "empty state"
+		rows = rows + '<tr><td colspan="4">You have no requests.</td></tr>';
 	}
 	document.getElementById("request_table").innerHTML = rows;
 }
 
-// Delete button of a request.
-// Rule: an approved request cannot be deleted, because the donor has already agreed
-// to keep the food for you. (Remove this one "if" if every request may be deleted.)
 function deleteRequest(id) {
 	let request = null;
 	for (let i = 0; i < requests.length; i++) {
@@ -653,7 +518,6 @@ function deleteRequest(id) {
 		return;
 	}
 
-	// keep every request except the deleted one
 	let kept = [];
 	for (let k = 0; k < requests.length; k++) {
 		if (requests[k].id !== id) {
@@ -663,13 +527,9 @@ function deleteRequest(id) {
 	requests = kept;
 	saveData();
 	showMessage("dash_message", "Request deleted.", false);
-	showMyRequests(); // draw the table again
+	showMyRequests();
 }
 
-/* ---------- 11. RECIPIENT: REPORT A LISTING (food-detail.html) ---------- */
-
-// Report button (next to Save / Unsave): opens the report form.
-// The form is checked and saved by validateReport() in validation.js.
 function reportFood() {
 	if (current_role !== "recipient") {
 		showMessage("report_message", "Log in as a recipient to report food.", true);
@@ -679,14 +539,11 @@ function reportFood() {
 		return;
 	}
 	clearMessage("report_message");
-	document.getElementById("report_form").style.display = "block"; // show the form
+	document.getElementById("report_form").style.display = "block";
 }
 
-/* ---------- 12. MODERATOR: REPORTS (dashboard + Reports page) ---------- */
+let report_mode = "page";
 
-let report_mode = "page"; // "dashboard" or "page", so the table can be drawn again after a click
-
-// True if a request to delete this food is already waiting for the administrator
 function hasDeleteRequest(food_id) {
 	for (let i = 0; i < delete_requests.length; i++) {
 		if (delete_requests[i].food_id === food_id && delete_requests[i].status === "pending") {
@@ -696,10 +553,6 @@ function hasDeleteRequest(food_id) {
 	return false;
 }
 
-// Draws the table of reports.
-//   mode "dashboard": only the pending reports, with Resolve and Dismiss buttons
-//   mode "page"     : all reports, and also a "Request delete" button (Reports section)
-// It also writes the number of open reports into the box with the id "pending_count".
 function showReports(mode) {
 	report_mode = mode;
 	let rows = "<tr><th>Listing</th><th>Reason</th><th>Status</th><th>Action</th></tr>";
@@ -710,7 +563,6 @@ function showReports(mode) {
 			open_reports = open_reports + 1;
 		}
 
-		// on the dashboard we skip the reports that are already finished
 		if (mode === "page" || r.status === "pending") {
 			rows = rows + "<tr>";
 			rows = rows + "<td>" + getFoodTitle(r.food_id) + "</td>";
@@ -722,7 +574,6 @@ function showReports(mode) {
 				buttons = buttons + '<button class="btn btn-small" onclick="resolveReport(' + r.id + ')">Resolve</button> ';
 				buttons = buttons + '<button class="btn btn-small btn-light" onclick="dismissReport(' + r.id + ')">Dismiss</button> ';
 			}
-			// The "Request delete" button is only on the Reports page, and only if the listing still exists
 			if (mode === "page" && findFood(r.food_id) !== null) {
 				if (hasDeleteRequest(r.food_id)) {
 					buttons = buttons + '<span class="muted">Delete requested</span>';
@@ -744,7 +595,6 @@ function showReports(mode) {
 	}
 }
 
-// The two buttons call this function with the new status
 function resolveReport(id) {
 	changeReportStatus(id, "resolved");
 }
@@ -761,12 +611,9 @@ function changeReportStatus(id, new_status) {
 	}
 	saveData();
 	showMessage("dash_message", "Report marked as " + new_status + ".", false);
-	showReports(report_mode); // draw the table again
+	showReports(report_mode);
 }
 
-// "Request delete" button (Reports page).
-// A moderator can NOT delete a listing. This only adds a request to delete_requests,
-// and the administrator decides (admin-listings.html).
 function requestDeleteListing(report_id) {
 	if (current_role !== "moderator") {
 		return;
@@ -798,9 +645,6 @@ function requestDeleteListing(report_id) {
 	showReports(report_mode);
 }
 
-/* ---------- 13. ADMINISTRATOR: DELETE LISTING (admin-listings.html) ---------- */
-
-// The name of the donor of a food (donors are in the members array, with the same id)
 function getDonorName(donor_id) {
 	for (let i = 0; i < members.length; i++) {
 		if (members[i].id === donor_id) {
@@ -810,9 +654,7 @@ function getDonorName(donor_id) {
 	return "Unknown";
 }
 
-// Draws two tables: the delete requests of the moderators, and all the listings.
 function showAdminListings() {
-	// Table 1: delete requests
 	let rows = "<tr><th>Listing</th><th>Reason</th><th>Requested by</th><th>Status</th><th>Action</th></tr>";
 	if (delete_requests.length === 0) {
 		rows = rows + '<tr><td colspan="5">There are no delete requests.</td></tr>';
@@ -834,7 +676,6 @@ function showAdminListings() {
 	}
 	document.getElementById("delete_request_table").innerHTML = rows;
 
-	// Table 2: all listings, each with a Delete button
 	rows = "<tr><th>Food</th><th>Donor</th><th>Status</th><th>Action</th></tr>";
 	if (foods.length === 0) {
 		rows = rows + '<tr><td colspan="4">There are no listings.</td></tr>';
@@ -851,7 +692,6 @@ function showAdminListings() {
 	document.getElementById("listing_table").innerHTML = rows;
 }
 
-// Removes a listing for good. Any delete request that was waiting for it is finished (approved).
 function removeFood(id) {
 	let kept = [];
 	for (let i = 0; i < foods.length; i++) {
@@ -868,7 +708,6 @@ function removeFood(id) {
 	saveData();
 }
 
-// Delete button of the listings table. Only the administrator can delete a listing.
 function adminDeleteListing(id) {
 	if (current_role !== "administrator") {
 		return;
@@ -881,7 +720,6 @@ function adminDeleteListing(id) {
 	showAdminListings();
 }
 
-// "Delete listing" button of a delete request: delete the listing the moderator asked about
 function approveDeleteRequest(request_id) {
 	if (current_role !== "administrator") {
 		return;
@@ -891,14 +729,13 @@ function approveDeleteRequest(request_id) {
 			if (confirm("Delete this listing? This cannot be undone.") === false) {
 				return;
 			}
-			removeFood(delete_requests[i].food_id); // this also marks the request as approved
+			removeFood(delete_requests[i].food_id);
 			showMessage("dash_message", "Listing deleted.", false);
 		}
 	}
 	showAdminListings();
 }
 
-// "Reject" button of a delete request: the listing stays
 function rejectDeleteRequest(request_id) {
 	if (current_role !== "administrator") {
 		return;
@@ -913,9 +750,6 @@ function rejectDeleteRequest(request_id) {
 	showAdminListings();
 }
 
-/* ---------- 14. ADMINISTRATOR: USERS AND ROLES ---------- */
-
-// The names of all roles (built-in and custom), in a list
 function roleNames() {
 	let names = [];
 	for (let i = 0; i < roles.length; i++) {
@@ -924,7 +758,6 @@ function roleNames() {
 	return names;
 }
 
-// True if a role with this name exists. Capital letters do not matter.
 function roleExists(name) {
 	for (let i = 0; i < roles.length; i++) {
 		if (roles[i].name.toLowerCase() === name.toLowerCase()) {
@@ -934,7 +767,6 @@ function roleExists(name) {
 	return false;
 }
 
-// True if an account already uses this email
 function emailIsUsed(email) {
 	for (let i = 0; i < members.length; i++) {
 		if (members[i].email === email) {
@@ -944,7 +776,6 @@ function emailIsUsed(email) {
 	return false;
 }
 
-// How many users have this role
 function usersWithRole(role_name) {
 	let count = 0;
 	for (let i = 0; i < members.length; i++) {
@@ -955,7 +786,6 @@ function usersWithRole(role_name) {
 	return count;
 }
 
-// Fills the role select box of the "Create user account" form (admin-users.html)
 function fillRoleSelect() {
 	let names = roleNames();
 	let html = '<option value="">Choose one</option>';
@@ -965,8 +795,6 @@ function fillRoleSelect() {
 	document.getElementById("account_role").innerHTML = html;
 }
 
-// Delete button of a user (administrator only). An administrator account cannot be deleted.
-// The user is removed from the user list (members) and from the login accounts (users).
 function deleteUser(id) {
 	if (current_role !== "administrator") {
 		return;
@@ -1005,7 +833,6 @@ function deleteUser(id) {
 	showUsers();
 }
 
-// Table of the roles (admin-roles.html). Built-in roles have no Delete button.
 function showRoles() {
 	let rows = "<tr><th>Role</th><th>Type</th><th>Permissions</th><th>Users</th><th>Action</th></tr>";
 	for (let i = 0; i < roles.length; i++) {
@@ -1029,7 +856,6 @@ function showRoles() {
 	document.getElementById("role_table").innerHTML = rows;
 }
 
-// Delete button of a role. Only a custom role can be deleted, and only if nobody has it.
 function deleteRole(id) {
 	if (current_role !== "administrator") {
 		return;
@@ -1068,13 +894,9 @@ function deleteRole(id) {
 	showRoles();
 }
 
-/* ---------- 15. ANNOUNCEMENTS ---------- */
-
-// DASHBOARDS (all four roles): the list of announcements, newest first.
-// The list is a <ul id="announcement_list"> and each announcement is one <li>.
 function showAnnouncements() {
 	let html = "";
-	for (let i = announcements.length - 1; i >= 0; i--) { // count backwards: newest is last
+	for (let i = announcements.length - 1; i >= 0; i--) {
 		let a = announcements[i];
 		html = html + "<li><strong>" + safeText(a.title) + "</strong> (" + a.date + ")<br>" + safeText(a.message) + "</li>";
 	}
@@ -1084,7 +906,6 @@ function showAnnouncements() {
 	document.getElementById("announcement_list").innerHTML = html;
 }
 
-// ADMIN PAGE: the announcements in a table, each with a Delete button
 function showAnnouncementTable() {
 	let rows = "<tr><th>Title</th><th>Message</th><th>Date</th><th>Action</th></tr>";
 	if (announcements.length === 0) {
@@ -1121,12 +942,6 @@ function deleteAnnouncement(id) {
 	showAnnouncementTable();
 }
 
-/* ---------- 16. PROFILE: SHOW THE ACCOUNT AND DELETE IT (profile.html) ---------- */
-
-// Finds the account that is using the page.
-//   1) the account that logged in (its email was remembered by the login page)
-//   2) if the page was opened with only ?role=... (no login), the first account of that role
-// Returns the member object, or null if there is no account.
 function getCurrentMember() {
 	let email = getLoggedInEmail();
 	if (email !== "") {
@@ -1144,7 +959,6 @@ function getCurrentMember() {
 	return null;
 }
 
-// True if another account (not this member) already uses this email
 function emailIsUsedByOther(email, member) {
 	for (let i = 0; i < members.length; i++) {
 		if (members[i].email === email && members[i] !== member) {
@@ -1154,10 +968,6 @@ function emailIsUsedByOther(email, member) {
 	return false;
 }
 
-// Puts the data of the account into one text box.
-//   .value        = the text the user sees and can change
-//   .placeholder  = the grey hint text shown if the user empties the box
-//   .defaultValue = what the Reset button brings back
 function fillField(id, text) {
 	let box = document.getElementById(id);
 	box.value = text;
@@ -1165,17 +975,14 @@ function fillField(id, text) {
 	box.defaultValue = text;
 }
 
-// Called by profile.html when the page opens (after showMenus).
-// It fills the account details form with the data of the account.
-// The user can change a field and press Save (validateProfile in validation.js).
 function showProfile() {
 	let member = getCurrentMember();
 	if (member === null) {
-		return; // nobody is logged in: the form stays empty
+		return;
 	}
 	let phone = member.phone;
 	if (phone === undefined) {
-		phone = ""; // an old saved account may have no phone yet
+		phone = "";
 	}
 	let address = member.address;
 	if (address === undefined) {
@@ -1187,9 +994,6 @@ function showProfile() {
 	fillField("address", address);
 }
 
-// "Delete my account" form (onsubmit="return deleteMyAccount()"). Every role can use it.
-// The account is removed from the user list (members) and from the login accounts (users).
-// Rule: the last administrator cannot be deleted, otherwise nobody could manage the platform.
 function deleteMyAccount() {
 	let member = getCurrentMember();
 	if (member === null) {
@@ -1221,7 +1025,7 @@ function deleteMyAccount() {
 	users = kept_users;
 
 	saveData();
-	setLoggedInEmail(""); // nobody is logged in any more
-	window.location.href = "login.html"; // back to the login page
+	setLoggedInEmail("");
+	window.location.href = "login.html";
 	return false;
 }

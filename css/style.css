@@ -1,326 +1,289 @@
-/* ==========================================================================
-   style.css : the ONE external stylesheet, linked from every page with <link>
-   --------------------------------------------------------------------------
-   RULE USED IN THIS FILE: only simple selectors.
-     - element selectors      : body, header, nav, main, aside, footer, h1, th, td ...
-     - class selectors        : .container, .btn, .card ...
-     - id selectors           : #logo
-     - universal selector     : *
-     - grouping selectors     : h1, h2, h3   (comma = "apply to all of these")
-   NOT USED: combinators (descendant, >, +, ~), pseudo-classes (:hover),
-   pseudo-elements and attribute selectors. Where a descendant selector would
-   have been needed, the HTML (or the JavaScript that writes the HTML) gives
-   that element its own class instead.
-   REFERENCE: Lab 3 (cascading, box model, semantic layout, display, overflow).
-   ========================================================================== */
-
-/* 1. RESET + BOX MODEL [Lab 3: Box Model, box-sizing]
-   * is the universal selector. border-box makes "width" include padding and
-   border, so a box is exactly as wide as we write it. */
 * {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* 2. PAGE DEFAULTS: element selectors and a grouping selector [Lab 3]
-   font-family ends with a generic family (sans-serif) as a fallback. */
 body {
-	font-family: "Segoe UI", Arial, sans-serif;
-	font-size: 16px;
-	line-height: 1.6;
-	color: #333333;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333333;
 }
-h1, h2, h3 {
-	color: #1b5e20;
-	margin-bottom: 10px;
+h1,
+h2,
+h3 {
+  color: #1b5e20;
+  margin-bottom: 10px;
 }
 p {
-	margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 a {
-	color: #2e7d32;
+  color: #2e7d32;
 }
 
-/* 3. CONTAINER: class selector [Lab 3]
-   max-width + margin: 0 auto centres the box and lets it shrink on small screens. */
 .container {
-	max-width: 1000px;
-	margin: 0 auto;
-	padding: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
 }
 
-/* 4. SEMANTIC LAYOUT [Lab 3: header, nav, main, aside, footer]
-   The same element selectors are used on every page. */
-/* the header itself is the flex row: logo on the left, menu on the right */
 header {
-	background-color: #2e7d32;
-	padding: 12px 16px;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	flex-wrap: wrap;
+  background-color: #2e7d32;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
 }
 .logo {
-	color: white;
-	font-size: 24px;
-	font-weight: bold;
-	text-decoration: none;
-}
-/* nav-link is added by showMenus() in main.js to every link of the top menu */
-.nav-link {
-	display: inline-block; /* inline-block: sits in a row but accepts padding [Lab 3: display] */
-	color: white;
-	padding: 8px 14px;
-	text-decoration: none;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-/* Dashboard layout: <aside> (side menu) + <main> (content) in one flex row.
-   flex-wrap lets the two columns stack on a narrow screen, so no media query is needed. */
+.nav-link {
+  display: inline-block;
+  color: white;
+  padding: 8px 14px;
+  text-decoration: none;
+}
+
 .row {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 aside {
-	flex: 1 1 200px;
-	background-color: #e8f5e9;
-	padding: 12px;
+  flex: 1 1 200px;
+  background-color: #e8f5e9;
+  padding: 12px;
 }
-/* side-link is added by showMenus() in main.js to every link of the side menu */
+
 .side-link {
-	display: block;
-	padding: 8px;
-	text-decoration: none;
-	color: #333333;
+  display: block;
+  padding: 8px;
+  text-decoration: none;
+  color: #333333;
 }
 main {
-	flex: 3 1 480px;
-	min-width: 0;
-	overflow-x: auto; /* wide tables scroll instead of breaking the page [Lab 3: overflow] */
+  flex: 3 1 480px;
+  min-width: 0;
+  overflow-x: auto;
 }
 footer {
-	background-color: #1b5e20;
-	color: white;
-	text-align: center;
-	padding: 16px;
-	margin-top: 30px;
+  background-color: #1b5e20;
+  color: white;
+  text-align: center;
+  padding: 16px;
+  margin-top: 30px;
 }
 
-/* 5. HERO AND STEPS (home page) */
 .steps {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 .step {
-	flex: 1 1 200px;
-	border: 1px solid #cccccc;
-	padding: 16px;
+  flex: 1 1 200px;
+  border: 1px solid #cccccc;
+  padding: 16px;
 }
 
-/* 6. BUTTONS: border shorthand + padding [Lab 3: box model] */
 .btn {
-	display: inline-block;
-	padding: 10px 20px;
-	border: 2px solid #2e7d32;
-	background-color: #2e7d32;
-	color: white;
-	text-decoration: none;
-	cursor: pointer;
-	font-size: 16px;
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid #2e7d32;
+  background-color: #2e7d32;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 16px;
 }
 .btn-light {
-	background-color: white;
-	color: #2e7d32;
+  background-color: white;
+  color: #2e7d32;
 }
 .btn-red {
-	background-color: #dc2626;
-	border-color: #dc2626;
-	color: white;
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: white;
 }
 .btn-small {
-	padding: 4px 10px;
-	font-size: 14px;
+  padding: 4px 10px;
+  font-size: 14px;
 }
 
-/* 7. FORMS [Lab 2 and Lab 6: form, fieldset, legend, table layout] */
 .form-box {
-	max-width: 560px;
-	margin: 20px auto;
-	border: 1px solid #cccccc;
-	padding: 20px;
+  max-width: 560px;
+  margin: 20px auto;
+  border: 1px solid #cccccc;
+  padding: 20px;
 }
 fieldset {
-	border: 1px solid #cccccc;
-	padding: 12px;
-	margin-bottom: 14px;
+  border: 1px solid #cccccc;
+  padding: 12px;
+  margin-bottom: 14px;
 }
 legend {
-	font-weight: bold;
-	color: #1b5e20;
+  font-weight: bold;
+  color: #1b5e20;
 }
-/* field = text boxes, selects and textareas inside forms (a class replaces input[type="text"]) */
+
 .field {
-	width: 100%;
-	padding: 8px;
-	border: 1px solid #999999;
-	font-size: 16px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #999999;
+  font-size: 16px;
 }
-/* filter-field = the search box and select above a list (they sit side by side) */
+
 .filter-field {
-	flex: 1;
-	padding: 8px;
-	border: 1px solid #999999;
-	font-size: 16px;
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #999999;
+  font-size: 16px;
 }
 .filters {
-	display: flex;
-	gap: 10px;
-	margin-bottom: 16px;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
-/* 8. INLINE ERROR / SUCCESS TEXT [Lab 6: error <span> next to each input] */
 .error {
-	color: red;
-	font-size: smaller;
+  color: red;
+  font-size: smaller;
 }
-/* message = the box for a result message. It is EMPTY (so invisible) until
-   JavaScript writes text and adds message-ok or message-error. */
+
 .message {
-	padding: 0;
-	margin: 0;
+  padding: 0;
+  margin: 0;
 }
 .message-ok {
-	padding: 10px;
-	margin-bottom: 12px;
-	color: #166534;
-	background-color: #dcfce7;
+  padding: 10px;
+  margin-bottom: 12px;
+  color: #166534;
+  background-color: #dcfce7;
 }
 .message-error {
-	padding: 10px;
-	margin-bottom: 12px;
-	color: #991b1b;
-	background-color: #fee2e2;
+  padding: 10px;
+  margin-bottom: 12px;
+  color: #991b1b;
+  background-color: #fee2e2;
 }
 .muted {
-	color: #666666;
-	font-size: 14px;
+  color: #666666;
+  font-size: 14px;
 }
 
-/* 9. FOOD CARDS: grid, as many 220px+ columns as fit [Lab 3: grid] */
 .card-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-	gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
 }
 .card {
-	border: 1px solid #cccccc;
-	padding: 16px;
+  border: 1px solid #cccccc;
+  padding: 16px;
 }
 .card-icon {
-	font-size: 44px;
-	line-height: 1.3;
-	background-color: #e8f5e9;
-	text-align: center;
-	margin-bottom: 8px;
+  font-size: 44px;
+  line-height: 1.3;
+  background-color: #e8f5e9;
+  text-align: center;
+  margin-bottom: 8px;
 }
 
-/* 10. DASHBOARD NUMBER BOXES */
 .stats {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-	gap: 12px;
-	margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
 }
 .stat {
-	border: 1px solid #cccccc;
-	padding: 12px;
-	margin-bottom: 0;
-}
-/* stat-number is the big number inside a .stat box */
-.stat-number {
-	display: block;
-	font-size: 28px;
-	color: #1b5e20;
+  border: 1px solid #cccccc;
+  padding: 12px;
+  margin-bottom: 0;
 }
 
-/* 11. TABLES [Lab 2: <table>, <tr>, <th>, <td>, border attribute]
-   The HTML tables use border="1"; here we only collapse the borders and set spacing. */
-.list {
-	width: 100%;
-	border-collapse: collapse;
-	margin-bottom: 24px;
+.stat-number {
+  display: block;
+  font-size: 28px;
+  color: #1b5e20;
 }
-th, td {
-	padding: 8px;
-	text-align: left;
-	vertical-align: top;
+
+.list {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
 }
 th {
-	background-color: #e8f5e9;
+  background-color: #e8f5e9;
 }
 
-/* 12. STATUS LABELS: text + colour, never colour alone */
 .status {
-	display: inline-block;
-	padding: 0 10px;
-	font-size: 13px;
-	font-weight: bold;
-	text-transform: capitalize;
+  display: inline-block;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: capitalize;
 }
-.status-available, .status-approved, .status-active, .status-resolved {
-	background-color: #dcfce7;
-	color: #166534;
+.status-available,
+.status-approved,
+.status-active,
+.status-resolved {
+  background-color: #dcfce7;
+  color: #166534;
 }
 .status-reserved {
-	background-color: #dbeafe;
-	color: #1e40af;
+  background-color: #dbeafe;
+  color: #1e40af;
 }
 .status-pending {
-	background-color: #fef3c7;
-	color: #92400e;
+  background-color: #fef3c7;
+  color: #92400e;
 }
-.status-rejected, .status-suspended {
-	background-color: #fee2e2;
-	color: #991b1b;
+.status-rejected,
+.status-suspended {
+  background-color: #fee2e2;
+  color: #991b1b;
 }
-.status-expired, .status-dismissed {
-	background-color: #e5e7eb;
-	color: #374151;
+.status-expired,
+.status-dismissed {
+  background-color: #e5e7eb;
+  color: #374151;
 }
 
-/* 13. EXTRA PAGE PARTS */
 .hero {
-	background-color: #e8f5e9;
-	padding: 30px 16px;
-	margin-bottom: 10px;
+  background-color: #e8f5e9;
+  padding: 30px 16px;
+  margin-bottom: 10px;
 }
 .detail {
-	border: 1px solid #cccccc;
-	padding: 16px;
-	margin-bottom: 16px;
+  border: 1px solid #cccccc;
+  padding: 16px;
+  margin-bottom: 16px;
 }
 .activity {
-	margin-left: 20px;
+  margin-left: 20px;
 }
 
-/* 14. SPACING HELPERS: classes instead of inline style="" [Lab 3: external CSS] */
 .mt-12 {
-	margin-top: 12px;
+  margin-top: 12px;
 }
 .mt-20 {
-	margin-top: 20px;
+  margin-top: 20px;
 }
 .mt-24 {
-	margin-top: 24px;
+  margin-top: 24px;
 }
 
-/* 15. ID SELECTOR [Lab 3: id selector #id]
-   An ID selector starts with # and matches the ONE element that has that id
-   (an id is used only once on a page). #delete_box is the "Delete account" form
-   of profile.html. It gets a red border, so it is clearly a danger area.
-   (The ID selector is stronger than the class selector .form-box, so the red wins.) */
 #delete_box {
-	border: 1px solid #dc2626;
+  border: 1px solid #dc2626;
 }

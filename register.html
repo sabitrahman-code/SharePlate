@@ -1,20 +1,11 @@
 <!doctype html>
-<!--
-    PAGE     : register.html
-    PURPOSE  : Create an account (only donor or recipient)
-    REFERENCE: Lab 2 / Lab 6 form: fieldset, legend, radio, checkbox, table; Lab 6 validation
-    LAYOUT   : the same on every page (Lab 3 semantic HTML):
-               <header> (logo + top menu), then <aside> (side menu) + <main> (content), then <footer>.
-               The two menus start empty. showMenus() in js/main.js fills them from js/data.js,
-               so each menu is written only once.
--->
+
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Register - SharePlate</title>
     <link rel="stylesheet" href="css/style.css" />
-    <!-- External JavaScript in <head> (Lab 4 / Lab 6). Order matters: data first, then validation, then main. -->
     <script src="js/data.js"></script>
     <script src="js/validation.js"></script>
     <script src="js/main.js"></script>
@@ -28,7 +19,6 @@
     <div class="container row">
       <aside id="sidebar"></aside>
       <main>
-        <!-- onsubmit="return validateRegistration()" : the form is sent only if the function returns true (Lab 6) -->
         <form
           class="form-box"
           onsubmit="return validateRegistration();"
@@ -39,7 +29,6 @@
           <h1>Create your account</h1>
           <p id="form_message" class="message"></p>
 
-          <!-- fieldset + legend group related fields; a table lines up the labels (Lab 2 / Lab 6) -->
           <fieldset>
             <legend>Personal information</legend>
             <table>
@@ -97,8 +86,6 @@
           <fieldset>
             <legend>Account</legend>
             <table>
-              <!-- Radio buttons of one group share the same name (Lab 2).
-                                 Only donor and recipient can register. Moderator and administrator are set by an admin (RBAC). -->
               <tr>
                 <td>Account type:</td>
                 <td>

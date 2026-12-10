@@ -1,20 +1,10 @@
 <!doctype html>
-<!--
-    PAGE     : admin-roles.html
-    PURPOSE  : Administrator creates custom roles with permissions, and deletes custom roles (the 4 built-in roles are protected)
-    REFERENCE: Lab 2 form, checkbox, table; Lab 4 arrays, loops; Lab 6 validation
-    LAYOUT   : the same on every page (Lab 3 semantic HTML):
-               <header> (logo + top menu), then <aside> (side menu) + <main> (content), then <footer>.
-               The two menus start empty. showMenus() in js/main.js fills them from js/data.js,
-               so each menu is written only once.
--->
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Roles - SharePlate</title>
         <link rel="stylesheet" href="css/style.css" />
-        <!-- External JavaScript in <head> (Lab 4 / Lab 6). Order matters: data first, then validation, then main. -->
         <script src="js/data.js"></script>
         <script src="js/validation.js"></script>
         <script src="js/main.js"></script>
@@ -30,7 +20,6 @@
             <main>
                 <p id="dash_message" class="message"></p>
                 <h1>Roles and permissions</h1>
-                <!-- Create custom role: a name and permissions (checkboxes). validateRole() in js/validation.js -->
                 <form class="form-box" onsubmit="return validateRole()" onreset="clearAllMessages()" action="form-handler.html" method="post">
                     <h2>Create custom role</h2>
                     <p id="form_message" class="message"></p>
@@ -76,8 +65,7 @@
                 </form>
 
                 <h2 class="mt-20">All roles</h2>
-                <!-- Empty on purpose: showRoles() writes the heading row and one row per role.
-                     The 4 built-in roles have no Delete button; custom roles do. -->
+              
                 <table class="list" border="1" id="role_table"></table>
             </main>
         </div>
