@@ -1,0 +1,179 @@
+<!doctype html>
+<!--
+    PAGE     : register.html
+    PURPOSE  : Create an account (only donor or recipient)
+    REFERENCE: Lab 2 / Lab 6 form: fieldset, legend, radio, checkbox, table; Lab 6 validation
+    LAYOUT   : the same on every page (Lab 3 semantic HTML):
+               <header> (logo + top menu), then <aside> (side menu) + <main> (content), then <footer>.
+               The two menus start empty. showMenus() in js/main.js fills them from js/data.js,
+               so each menu is written only once.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register - SharePlate</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- External JavaScript in <head> (Lab 4 / Lab 6). Order matters: data first, then validation, then main. -->
+    <script src="js/data.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/main.js"></script>
+  </head>
+  <body onload="showMenus('')">
+    <header>
+      <a class="logo" id="logo" href="index.html">SharePlate</a>
+      <nav id="topnav"></nav>
+    </header>
+
+    <div class="container row">
+      <aside id="sidebar"></aside>
+      <main>
+        <!-- onsubmit="return validateRegistration()" : the form is sent only if the function returns true (Lab 6) -->
+        <form
+          class="form-box"
+          onsubmit="return validateRegistration();"
+          onreset="clearAllMessages()"
+          action="form-handler.html"
+          method="post"
+        >
+          <h1>Create your account</h1>
+          <p id="form_message" class="message"></p>
+
+          <!-- fieldset + legend group related fields; a table lines up the labels (Lab 2 / Lab 6) -->
+          <fieldset>
+            <legend>Personal information</legend>
+            <table>
+              <tr>
+                <td><label for="full_name">Full name:</label></td>
+                <td>
+                  <input
+                    class="field"
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                  />
+                  <br />
+                  <span class="error" id="full_name_error"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="email">Email:</label></td>
+                <td>
+                  <input class="field" type="email" id="email" name="email" />
+                  <br />
+                  <span class="error" id="email_error"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="phone">Phone:</label></td>
+                <td>
+                  <input
+                    class="field"
+                    type="text"
+                    id="phone"
+                    name="phone"
+                    placeholder="01xxxxxxxxx"
+                  />
+                  <br />
+                  <span class="error" id="phone_error"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="address">Address:</label></td>
+                <td>
+                  <textarea
+                    class="field"
+                    id="address"
+                    name="address"
+                    rows="3"
+                  ></textarea>
+                  <br />
+                  <span class="error" id="address_error"></span>
+                </td>
+              </tr>
+            </table>
+          </fieldset>
+
+          <fieldset>
+            <legend>Account</legend>
+            <table>
+              <!-- Radio buttons of one group share the same name (Lab 2).
+                                 Only donor and recipient can register. Moderator and administrator are set by an admin (RBAC). -->
+              <tr>
+                <td>Account type:</td>
+                <td>
+                  <input
+                    type="radio"
+                    id="donor"
+                    name="account_type"
+                    value="donor"
+                  />
+                  <label for="donor">Donor</label>
+                  <input
+                    type="radio"
+                    id="recipient"
+                    name="account_type"
+                    value="recipient"
+                  />
+                  <label for="recipient">Recipient</label>
+                  <br />
+                  <span class="error" id="account_type_error"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="password">Password:</label></td>
+                <td>
+                  <input
+                    class="field"
+                    type="password"
+                    id="password"
+                    name="password"
+                  />
+                  <br />
+                  <span class="error" id="password_error"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="confirm_password">Confirm:</label></td>
+                <td>
+                  <input
+                    class="field"
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                  />
+                  <br />
+                  <span class="error" id="confirm_password_error"></span>
+                </td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>
+                  <input type="checkbox" id="terms" name="terms" value="yes" />
+                  <label for="terms"
+                    >I agree to the
+                    <a href="terms.html" target="_blank"
+                      >Terms and Conditions</a
+                    ></label
+                  >
+                  <br />
+                  <span class="error" id="terms_error"></span>
+                </td>
+              </tr>
+            </table>
+          </fieldset>
+
+          <input class="btn" type="submit" value="Register" />
+          <input class="btn btn-light" type="reset" value="Reset" />
+        </form>
+      </main>
+    </div>
+
+    <footer>
+      <p>
+        SharePlate <br />
+        Connecting surplus food with the people who need it. Starting in Dhaka.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+    PAGE     : index.html
+    PURPOSE  : Home page: hero, how it works, and 3 fresh food cards built from data.js
+    REFERENCE: Lab 3 layout and semantic HTML; Lab 4 getElementById + innerHTML + loops
+    LAYOUT   : the same on every page (Lab 3 semantic HTML):
+               <header> (logo + top menu), then <aside> (side menu) + <main> (content), then <footer>.
+               The two menus start empty. showMenus() in js/main.js fills them from js/data.js,
+               so each menu is written only once.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Home - SharePlate</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <!-- External JavaScript in <head> (Lab 4 / Lab 6). Order matters: data first, then validation, then main. -->
+        <script src="js/data.js"></script>
+        <script src="js/validation.js"></script>
+        <script src="js/main.js"></script>
+    </head>
+    <body onload="showMenus(getParam('role')); showFeaturedFoods();">
+        <header>
+            <a class="logo" id="logo" href="index.html">SharePlate</a>
+            <nav id="topnav"></nav>
+        </header>
+
+        <div class="container row">
+            <aside id="sidebar"></aside>
+            <main>
+                <div class="hero">
+                    <h1>Good food should be eaten, not thrown away.</h1>
+                    <p>
+                        SharePlate connects restaurants, households and events that have
+                        surplus food with NGOs and people in Dhaka who can use it.
+                    </p>
+                    <!-- ids on these two links let showMenus() add ?role=... for a signed-in user -->
+                    <a class="btn" id="donate_link" href="register.html">Donate Food</a>
+                    <a class="btn btn-light" id="find_food_link" href="foods.html">Find Food</a>
+                </div>
+
+                <h2 class="mt-24">How it works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h3>1. List</h3>
+                        <p>Donors post food with quantity, expiry and pickup area.</p>
+                    </div>
+                    <div class="step">
+                        <h3>2. Request</h3>
+                        <p>Recipients browse, filter and request what they need.</p>
+                    </div>
+                    <div class="step">
+                        <h3>3. Approve</h3>
+                        <p>Donors approve a request and agree a pickup time.</p>
+                    </div>
+                    <div class="step">
+                        <h3>4. Collect</h3>
+                        <p>Food is collected, confirmed and feedback is shared.</p>
+                    </div>
+                </div>
+
+                <h2 class="mt-24">Fresh listings</h2>
+                <!-- Empty on purpose: showFeaturedFoods() in js/main.js fills it from data.js -->
+                <div class="card-grid" id="featured_foods"></div>
+            </main>
+        </div>
+
+        <footer>
+            <p>
+                SharePlate <br />
+                Connecting surplus food with the people who need it. Starting in Dhaka.
+            </p>
+        </footer>
+    </body>
+</html>

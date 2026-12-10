@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+    PAGE     : recipient-requests.html
+    PURPOSE  : Recipient's requests, with status labels (text + colour)
+    REFERENCE: Lab 2 table; Lab 3 classes
+    LAYOUT   : the same on every page (Lab 3 semantic HTML):
+               <header> (logo + top menu), then <aside> (side menu) + <main> (content), then <footer>.
+               The two menus start empty. showMenus() in js/main.js fills them from js/data.js,
+               so each menu is written only once.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>My Requests - SharePlate</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <!-- External JavaScript in <head> (Lab 4 / Lab 6). Order matters: data first, then validation, then main. -->
+        <script src="js/data.js"></script>
+        <script src="js/validation.js"></script>
+        <script src="js/main.js"></script>
+    </head>
+    <body onload="showMenus('recipient'); showMyRequests();">
+        <header>
+            <a class="logo" id="logo" href="index.html">SharePlate</a>
+            <nav id="topnav"></nav>
+        </header>
+
+        <div class="container row">
+            <aside id="sidebar"></aside>
+            <main>
+                <p id="dash_message" class="message"></p>
+                <h1>My requests</h1>
+                <!-- Empty on purpose: showMyRequests() writes the heading row and one row per request,
+                     each with a Delete button -->
+                <table class="list" border="1" id="request_table"></table>
+            </main>
+        </div>
+
+        <footer>
+            <p>
+                SharePlate <br />
+                Connecting surplus food with the people who need it. Starting in Dhaka.
+            </p>
+        </footer>
+    </body>
+</html>

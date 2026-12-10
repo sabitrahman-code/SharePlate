@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+    PAGE     : admin-users.html
+    PURPOSE  : Administrator searches users, changes roles and suspends or reactivates accounts (RBAC admin screen)
+    REFERENCE: Lab 4 loops + string methods; Lab 6 onkeyup, onclick, onchange
+    LAYOUT   : the same on every page (Lab 3 semantic HTML):
+               <header> (logo + top menu), then <aside> (side menu) + <main> (content), then <footer>.
+               The two menus start empty. showMenus() in js/main.js fills them from js/data.js,
+               so each menu is written only once.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Users and Roles - SharePlate</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <!-- External JavaScript in <head> (Lab 4 / Lab 6). Order matters: data first, then validation, then main. -->
+        <script src="js/data.js"></script>
+        <script src="js/validation.js"></script>
+        <script src="js/main.js"></script>
+    </head>
+    <body onload="showMenus('administrator'); showUsers(); fillRoleSelect();">
+        <header>
+            <a class="logo" id="logo" href="index.html">SharePlate</a>
+            <nav id="topnav"></nav>
+        </header>
+
+        <div class="container row">
+            <aside id="sidebar"></aside>
+            <main>
+                <p id="dash_message" class="message"></p>
+                <h1>Users and roles</h1>
+                <!-- Create user account: the administrator makes an account by hand (validateCreateUser in js/validation.js) -->
+                <form class="form-box" onsubmit="return validateCreateUser()" onreset="clearAllMessages()" action="form-handler.html" method="post">
+                    <h2>Create user account</h2>
+                    <p id="form_message" class="message"></p>
+                    <table>
+                        <tr>
+                            <td><label for="account_name">Full name:</label></td>
+                            <td>
+                                <input class="field" type="text" id="account_name" name="account_name" />
+                                <br />
+                                <span class="error" id="account_name_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="account_email">Email:</label></td>
+                            <td>
+                                <input class="field" type="email" id="account_email" name="account_email" />
+                                <br />
+                                <span class="error" id="account_email_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="account_role">Role:</label></td>
+                            <td>
+                                <select class="field" id="account_role" name="account_role"></select>
+                                <br />
+                                <span class="error" id="account_role_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="account_password">Password:</label></td>
+                            <td>
+                                <input class="field" type="password" id="account_password" name="account_password" />
+                                <br />
+                                <span class="error" id="account_password_error"></span>
+                            </td>
+                        </tr>
+                    </table>
+                    <input class="btn" type="submit" value="Create account" />
+                    <input class="btn btn-light" type="reset" value="Reset" />
+                </form>
+
+                <h2 class="mt-20">All users</h2>
+                <!-- onkeyup runs showUsers() after every key, so the table filters while the user types (Lab 6) -->
+                <div class="filters">
+                    <input class="filter-field" type="text" id="user_search" placeholder="Search by name, email, role or status" onkeyup="showUsers()" />
+                </div>
+                <!-- Empty on purpose: showUsers() writes the heading row and one row per matching user -->
+                <table class="list" border="1" id="user_table"></table>
+            </main>
+        </div>
+
+        <footer>
+            <p>
+                SharePlate <br />
+                Connecting surplus food with the people who need it. Starting in Dhaka.
+            </p>
+        </footer>
+    </body>
+</html>

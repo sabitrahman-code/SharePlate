@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+    PAGE     : admin-announcements.html
+    PURPOSE  : Administrator publishes and deletes announcements shown on every dashboard
+    REFERENCE: Lab 2 form, textarea, table; Lab 4 arrays; Lab 6 validation
+    LAYOUT   : the same on every page (Lab 3 semantic HTML):
+               <header> (logo + top menu), then <aside> (side menu) + <main> (content), then <footer>.
+               The two menus start empty. showMenus() in js/main.js fills them from js/data.js,
+               so each menu is written only once.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Announcements - SharePlate</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <!-- External JavaScript in <head> (Lab 4 / Lab 6). Order matters: data first, then validation, then main. -->
+        <script src="js/data.js"></script>
+        <script src="js/validation.js"></script>
+        <script src="js/main.js"></script>
+    </head>
+    <body onload="showMenus('administrator'); showAnnouncementTable();">
+        <header>
+            <a class="logo" id="logo" href="index.html">SharePlate</a>
+            <nav id="topnav"></nav>
+        </header>
+
+        <div class="container row">
+            <aside id="sidebar"></aside>
+            <main>
+                <p id="dash_message" class="message"></p>
+                <h1>Announcements</h1>
+                <!-- Publish an announcement. Every user sees it on the dashboard (showAnnouncements() in js/main.js) -->
+                <form class="form-box" onsubmit="return validateAnnouncement()" onreset="clearAllMessages()" action="form-handler.html" method="post">
+                    <h2>New announcement</h2>
+                    <p id="form_message" class="message"></p>
+                    <table>
+                        <tr>
+                            <td><label for="announcement_title">Title:</label></td>
+                            <td>
+                                <input class="field" type="text" id="announcement_title" name="announcement_title" />
+                                <br />
+                                <span class="error" id="announcement_title_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="announcement_message">Message:</label></td>
+                            <td>
+                                <textarea class="field" id="announcement_message" name="announcement_message" rows="4"></textarea>
+                                <br />
+                                <span class="error" id="announcement_message_error"></span>
+                            </td>
+                        </tr>
+                    </table>
+                    <input class="btn" type="submit" value="Publish" />
+                    <input class="btn btn-light" type="reset" value="Reset" />
+                </form>
+
+                <h2 class="mt-20">Published announcements</h2>
+                <!-- Empty on purpose: showAnnouncementTable() writes the heading row and one row per announcement -->
+                <table class="list" border="1" id="announcement_table"></table>
+            </main>
+        </div>
+
+        <footer>
+            <p>
+                SharePlate <br />
+                Connecting surplus food with the people who need it. Starting in Dhaka.
+            </p>
+        </footer>
+    </body>
+</html>

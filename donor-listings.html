@@ -1,0 +1,143 @@
+<!doctype html>
+<!--
+    PAGE     : donor-listings.html
+    PURPOSE  : Donor's own listings built by a loop, with a delete rule
+    REFERENCE: Lab 4 functions, arrays of objects, loops; Lab 2 table
+    LAYOUT   : the same on every page (Lab 3 semantic HTML):
+               <header> (logo + top menu), then <aside> (side menu) + <main> (content), then <footer>.
+               The two menus start empty. showMenus() in js/main.js fills them from js/data.js,
+               so each menu is written only once.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>My Listings - SharePlate</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <!-- External JavaScript in <head> (Lab 4 / Lab 6). Order matters: data first, then validation, then main. -->
+        <script src="js/data.js"></script>
+        <script src="js/validation.js"></script>
+        <script src="js/main.js"></script>
+    </head>
+    <body onload="showMenus('donor'); showMyListings();">
+        <header>
+            <a class="logo" id="logo" href="index.html">SharePlate</a>
+            <nav id="topnav"></nav>
+        </header>
+
+        <div class="container row">
+            <aside id="sidebar"></aside>
+            <main>
+                <p id="dash_message" class="message"></p>
+                <h1>My food listings</h1>
+                <a class="btn" href="add-listing.html?role=donor">Add listing</a>
+                <!-- UPDATE LISTING: hidden until a row's Update button is clicked (editListing() in js/main.js).
+                     It has the same fields and rules as Add listing. The hidden field edit_id holds the id of
+                     the listing that is being updated. validateUpdateListing() saves the changes. -->
+                <form class="form-box" id="update_form" style="display: none" onsubmit="return validateUpdateListing()" onreset="clearAllMessages()" action="form-handler.html" method="post" enctype="multipart/form-data">
+                    <h2>Update listing</h2>
+                    <p id="form_message" class="message"></p>
+                    <input type="hidden" id="edit_id" name="edit_id" value="" />
+                    <table>
+                        <tr>
+                            <td><label for="food_title">Title:</label></td>
+                            <td>
+                                <input class="field" type="text" id="food_title" name="food_title" />
+                                <br />
+                                <span class="error" id="food_title_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="category_id">Category:</label></td>
+                            <td>
+                                <select class="field" id="category_id" name="category_id">
+                                    <option value="">Choose one</option>
+                                    <option value="Cooked Meals">Cooked Meals</option>
+                                    <option value="Bakery">Bakery</option>
+                                    <option value="Fruits & Vegetables">Fruits &amp; Vegetables</option>
+                                    <option value="Packaged Food">Packaged Food</option>
+                                    <option value="Beverages">Beverages</option>
+                                </select>
+                                <br />
+                                <span class="error" id="category_id_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="quantity">Quantity:</label></td>
+                            <td>
+                                <input class="field" type="number" id="quantity" name="quantity" />
+                                <br />
+                                <span class="error" id="quantity_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="unit">Unit:</label></td>
+                            <td>
+                                <select class="field" id="unit" name="unit">
+                                    <option value="">Choose one</option>
+                                    <option value="portions">portions</option>
+                                    <option value="kg">kg</option>
+                                    <option value="pieces">pieces</option>
+                                    <option value="packs">packs</option>
+                                </select>
+                                <br />
+                                <span class="error" id="unit_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="expiry_date">Expiry date:</label></td>
+                            <td>
+                                <input class="field" type="date" id="expiry_date" name="expiry_date" />
+                                <br />
+                                <span class="error" id="expiry_date_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="pickup_location">Pickup area:</label></td>
+                            <td>
+                                <input class="field" type="text" id="pickup_location" name="pickup_location" />
+                                <br />
+                                <span class="error" id="pickup_location_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="contact_phone">Contact number:</label></td>
+                            <td>
+                                <input class="field" type="text" id="contact_phone" name="contact_phone" placeholder="01712345678" />
+                                <br />
+                                <span class="error" id="contact_phone_error"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="description">Description:</label></td>
+                            <td>
+                                <textarea class="field" id="description" name="description" rows="3"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="food_image">Photo:</label></td>
+                            <td>
+                                <input type="file" id="food_image" name="food_image" accept="image/*" />
+                                <br />
+                                <span class="error" id="food_image_error"></span>
+                            </td>
+                        </tr>
+                    </table>
+                    <input class="btn" type="submit" value="Save changes" />
+                    <input class="btn btn-light" type="button" value="Cancel" onclick="cancelUpdate()" />
+                </form>
+
+                <h2 class="mt-20">Your listings</h2>
+                <!-- The table is empty on purpose: showMyListings() writes the heading row and one row per food -->
+                <table class="list" border="1" id="food_table"></table>
+            </main>
+        </div>
+
+        <footer>
+            <p>
+                SharePlate <br />
+                Connecting surplus food with the people who need it. Starting in Dhaka.
+            </p>
+        </footer>
+    </body>
+</html>
